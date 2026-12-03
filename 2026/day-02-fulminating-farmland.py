@@ -7,12 +7,11 @@ class Robot:
         self.dist = 0
 
     def go_to_next(self, letter: str) -> None:
-        if self.pos == letter:
-            self.dist += 6
-        elif self.letter_number[self.pos] < self.letter_number[letter]:
-            self.dist += self.letter_number[letter] - self.letter_number[self.pos]
-        else:
-            self.dist += 6 + self.letter_number[letter] - self.letter_number[self.pos]
+        # If they are the same letter, you need to go forwards 6 - hence subtracting
+        # from 6
+        self.dist += 6 - (
+            (self.letter_number[self.pos] - self.letter_number[letter]) % 6
+        )
         self.pos = letter
 
 
